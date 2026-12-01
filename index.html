@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đất Nước Trung Quốc Học - Ôn Tập & Thi Mô Phỏng</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans SC cho tiếng Trung sắc nét -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans SC', sans-serif;
+            background-color: #f8fafc;
+        }
+        .zh-text {
+            font-family: 'Noto Sans SC', 'Inter', sans-serif;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Header Navigation -->
+    <header class="bg-gradient-to-r from-red-800 via-red-700 to-amber-700 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchView('home')">
+                <div class="bg-amber-400 text-red-900 p-2 rounded-xl font-bold text-lg shadow-inner">
+                    中
+                </div>
+                <div>
+                    <h1 class="font-bold text-base sm:text-lg leading-tight">Đất Nước Trung Quốc Học</h1>
+                    <p class="text-xs text-red-100 hidden sm:block">Hệ thống Ôn tập & Phòng thi mô phỏng (124 câu chuẩn đề cương)</p>
+                </div>
+            </div>
+
+            <nav class="flex items-center space-x-1 sm:space-x-2">
+                <button onclick="switchView('home')" id="nav-home" class="px-3 py-2 rounded-lg text-sm font-medium bg-white/20 text-white transition flex items-center gap-1.5">
+                    <i data-lucide="home" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Trang chủ</span>
+                </button>
+                <button onclick="startStudyMode('all')" id="nav-study" class="px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/10 text-red-50 transition flex items-center gap-1.5">
+                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                    <span>Ôn tập</span>
+                </button>
+                <button onclick="openExamSetup()" id="nav-exam" class="px-3 py-2 rounded-lg text-sm font-medium bg-amber-400 text-red-950 hover:bg-amber-300 shadow-sm transition flex items-center gap-1.5 font-semibold">
+                    <i data-lucide="timer" class="w-4 h-4"></i>
+                    <span>Phòng thi</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        
+        <!-- VIEW 1: HOME / DASHBOARD -->
+        <div id="view-home" class="space-y-8 animate-fade-in">
+            <!-- Hero Banner -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200/80 relative overflow-hidden">
+                <div class="absolute right-0 top-0 w-64 h-64 bg-red-50 rounded-full -mr-20 -mt-20 opacity-60 pointer-events-none"></div>
+                <div class="relative z-10 max-w-3xl">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-800 mb-4">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Dữ liệu đầy đủ từ Đề Cương Ôn Tập
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-3">Chinh phục học phần Đất Nước Trung Quốc Học</h2>
+                    <p class="text-slate-600 text-sm sm:text-base mb-6 leading-relaxed">
+                        Hệ thống tích hợp toàn bộ ngân hàng câu hỏi Đúng/Sai, Trắc nghiệm 4 lựa chọn, Nối cột tương ứng và Điền khuyết. Hỗ trợ luyện tập từng phần có giải thích chi tiết và thi thử bấm giờ như thi thật.
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="openExamSetup()" class="px-6 py-3 bg-red-700 hover:bg-red-800 text-white font-semibold rounded-xl shadow-md hover:shadow-lg transition flex items-center gap-2">
+                            <i data-lucide="play-circle" class="w-5 h-5"></i>
+                            Vào Phòng Thi Mô Phỏng
+                        </button>
+                        <button onclick="startStudyMode('all')" class="px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold rounded-xl transition flex items-center gap-2">
+                            <i data-lucide="layers" class="w-5 h-5"></i>
+                            Ôn tập toàn bộ (124 câu)
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats & Categories Grid -->
+            <div>
+                <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+                    <i data-lucide="grid" class="w-5 h-5 text-red-700"></i>
+                    Ôn tập theo dạng bài trong đề cương
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Part 1 -->
+                    <div onclick="startStudyMode('tf')" class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-red-400 hover:shadow-md transition cursor-pointer group">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition">
+                                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-xs font-bold px-2.5 py-1 bg-slate-100 text-slate-600 rounded-lg">Câu 1 – 30</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 mb-1">Phần 1: Đúng / Sai</h4>
+                        <p class="text-xs text-slate-500 mb-3">30 câu判断对错 về địa lý, lịch sử, văn hóa, giáo dục.</p>
+                        <span class="text-xs font-semibold text-blue-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            Bắt đầu ôn <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </div>
+
+                    <!-- Part 2 -->
+                    <div onclick="startStudyMode('mc')" class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-red-400 hover:shadow-md transition cursor-pointer group">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition">
+                                <i data-lucide="list-checks" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-xs font-bold px-2.5 py-1 bg-slate-100 text-slate-600 rounded-lg">Câu 31 – 85</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 mb-1">Phần 2: Trắc nghiệm</h4>
+                        <p class="text-xs text-slate-500 mb-3">55 câu trắc nghiệm 4 đáp án A, B, C, D trọng tâm.</p>
+                        <span class="text-xs font-semibold text-emerald-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            Bắt đầu ôn <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </div>
+
+                    <!-- Part 3 -->
+                    <div onclick="startStudyMode('match')" class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-red-400 hover:shadow-md transition cursor-pointer group">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center group-hover:bg-amber-600 group-hover:text-white transition">
+                                <i data-lucide="git-merge" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-xs font-bold px-2.5 py-1 bg-slate-100 text-slate-600 rounded-lg">Câu 86 – 115</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 mb-1">Phần 3: Nối cột</h4>
+                        <p class="text-xs text-slate-500 mb-3">27 bài nối cột ghép đôi kiến thức (đã lọc 3 câu trống).</p>
+                        <span class="text-xs font-semibold text-amber-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            Bắt đầu ôn <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </div>
+
+                    <!-- Part 4 -->
+                    <div onclick="startStudyMode('fill')" class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-red-400 hover:shadow-md transition cursor-pointer group">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center group-hover:bg-purple-600 group-hover:text-white transition">
+                                <i data-lucide="pen-tool" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-xs font-bold px-2.5 py-1 bg-slate-100 text-slate-600 rounded-lg">Câu 116 – 127</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 mb-1">Phần 4: Điền khuyết</h4>
+                        <p class="text-xs text-slate-500 mb-3">12 câu điền từ khóa chính xác (có hỗ trợ gợi ý chọn từ).</p>
+                        <span class="text-xs font-semibold text-purple-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            Bắt đầu ôn <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Saved Mistakes Section (if any) -->
+            <div id="mistakes-card" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="p-2.5 bg-amber-100 text-amber-700 rounded-xl">
+                        <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-amber-950">Sổ tay câu hay sai (<span id="mistake-count">0</span> câu)</h4>
+                        <p class="text-xs text-amber-800">Ôn lại các câu bạn đã làm sai trong các lần luyện tập và thi thử trước.</p>
+                    </div>
+                </div>
+                <div class="flex gap-2 w-full sm:w-auto">
+                    <button onclick="startStudyMode('mistakes')" class="flex-1 sm:flex-none px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold rounded-xl transition">
+                        Ôn câu sai ngay
+                    </button>
+                    <button onclick="clearMistakes()" class="px-3 py-2 bg-white hover:bg-amber-100 text-amber-800 border border-amber-300 text-sm font-medium rounded-xl transition" title="Xóa lịch sử câu sai">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 2: STUDY / EXAM WORKSPACE -->
+        <div id="view-workspace" class="hidden">
+            <!-- Top Control Bar -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 mb-6 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <button onclick="confirmExitWorkspace()" class="p-2 hover:bg-slate-100 rounded-xl text-slate-600 transition" title="Quay lại">
+                        <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                    </button>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span id="mode-badge" class="px-2.5 py-0.5 text-xs font-bold rounded-md bg-blue-100 text-blue-800">CHẾ ĐỘ ÔN TẬP</span>
+                            <h2 id="workspace-title" class="font-bold text-slate-900 text-sm sm:text-base">Toàn bộ đề cương</h2>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-0.5">
+                            Đã trả lời: <span id="answered-count" class="font-bold text-slate-800">0</span> / <span id="total-count">0</span> câu
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timer & Actions -->
+                <div class="flex items-center gap-3 ml-auto">
+                    <!-- Search/Jump input in Study Mode -->
+                    <div id="study-tools" class="flex items-center gap-2">
+                        <label class="flex items-center gap-1.5 text-xs font-medium text-slate-600 bg-slate-100 px-3 py-2 rounded-xl cursor-pointer select-none">
+                            <input type="checkbox" id="instant-feedback-toggle" checked onchange="toggleInstantFeedback()" class="rounded text-red-600 focus:ring-red-500">
+                            <span>Hiện đáp án ngay</span>
+                        </label>
+                    </div>
+
+                    <!-- Exam Timer -->
+                    <div id="exam-timer-box" class="hidden items-center gap-2 bg-red-50 border border-red-200 text-red-700 px-3.5 py-1.5 rounded-xl font-mono font-bold text-base sm:text-lg">
+                        <i data-lucide="clock" class="w-4 h-4 animate-pulse"></i>
+                        <span id="timer-display">45:00</span>
+                    </div>
+
+                    <!-- Submit Exam Button -->
+                    <button id="submit-exam-btn" onclick="openConfirmSubmitModal()" class="hidden px-4 py-2 bg-red-700 hover:bg-red-800 text-white text-sm font-bold rounded-xl shadow-sm transition flex items-center gap-1.5">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        <span>Nộp bài</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Two-Column Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- Left Column: Question Card (8 cols) -->
+                <div class="lg:col-span-8 space-y-4">
+                    <div id="question-container" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200 min-h-[380px] flex flex-col justify-between">
+                        <!-- Dynamic Question Content Injected Here -->
+                    </div>
+
+                    <!-- Bottom Navigation Buttons -->
+                    <div class="flex items-center justify-between gap-3">
+                        <button id="prev-btn" onclick="navigateQuestion(-1)" class="px-4 py-2.5 bg-white border border-slate-300 hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none text-slate-700 font-semibold rounded-xl text-sm flex items-center gap-1.5 transition shadow-sm">
+                            <i data-lucide="chevron-left" class="w-4 h-4"></i> Câu trước
+                        </button>
+
+                        <button id="flag-btn" onclick="toggleFlagCurrent()" class="px-4 py-2.5 bg-white border border-slate-300 hover:bg-amber-50 text-slate-700 font-medium rounded-xl text-sm flex items-center gap-1.5 transition shadow-sm">
+                            <i data-lucide="flag" class="w-4 h-4"></i> <span id="flag-btn-text">Đánh dấu xem lại</span>
+                        </button>
+
+                        <button id="next-btn" onclick="navigateQuestion(1)" class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 disabled:opacity-40 disabled:pointer-events-none text-white font-semibold rounded-xl text-sm flex items-center gap-1.5 transition shadow-sm">
+                            Câu tiếp <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Question Palette / Map (4 cols) -->
+                <div class="lg:col-span-4 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 lg:sticky lg:top-20">
+                    <div class="flex items-center justify-between mb-3 pb-3 border-b border-slate-100">
+                        <h3 class="font-bold text-slate-800 text-sm flex items-center gap-1.5">
+                            <i data-lucide="layout-grid" class="w-4 h-4 text-red-700"></i> Danh sách câu hỏi
+                        </h3>
+                        <div class="flex items-center gap-2 text-[11px] text-slate-500">
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> Đúng/Đã làm</span>
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> Cờ</span>
+                        </div>
+                    </div>
+
+                    <div id="question-palette" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-6 gap-2 max-h-[340px] overflow-y-auto pr-1">
+                        <!-- Palette buttons generated dynamically -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- VIEW 3: EXAM RESULT SUMMARY -->
+        <div id="view-result" class="hidden max-w-4xl mx-auto space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200 text-center">
+                <div id="result-icon-badge" class="w-20 h-20 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4">
+                    <i data-lucide="award" class="w-10 h-10"></i>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-1">Kết Quả Bài Thi Mô Phỏng</h2>
+                <p id="result-subtitle" class="text-slate-500 text-sm mb-6">Hoàn thành bài kiểm tra kiến thức Đất Nước Trung Quốc Học</p>
+
+                <!-- Score Display -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-2xl mx-auto mb-8">
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70">
+                        <div class="text-xs text-slate-500 font-medium mb-1">Điểm hệ 10</div>
+                        <div id="res-score" class="text-2xl sm:text-3xl font-extrabold text-red-700">8.5</div>
+                    </div>
+                    <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-200/70">
+                        <div class="text-xs text-emerald-700 font-medium mb-1">Số câu đúng</div>
+                        <div id="res-correct" class="text-2xl sm:text-3xl font-extrabold text-emerald-700">34/40</div>
+                    </div>
+                    <div class="bg-rose-50 p-4 rounded-2xl border border-rose-200/70">
+                        <div class="text-xs text-rose-700 font-medium mb-1">Số câu sai</div>
+                        <div id="res-wrong" class="text-2xl sm:text-3xl font-extrabold text-rose-700">6</div>
+                    </div>
+                    <div class="bg-blue-50 p-4 rounded-2xl border border-blue-200/70">
+                        <div class="text-xs text-blue-700 font-medium mb-1">Thời gian làm</div>
+                        <div id="res-time" class="text-xl sm:text-2xl font-extrabold text-blue-700 mt-1">18:24</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button onclick="reviewExamAnswers()" class="px-6 py-3 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-xl transition flex items-center gap-2">
+                        <i data-lucide="eye" class="w-4 h-4"></i> Xem chi tiết bài làm & Đáp án
+                    </button>
+                    <button onclick="openExamSetup()" class="px-6 py-3 bg-red-700 hover:bg-red-800 text-white font-semibold rounded-xl transition flex items-center gap-2">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Thi đề khác
+                    </button>
+                    <button onclick="switchView('home')" class="px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold rounded-xl transition">
+                        Về trang chủ
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- MODAL 1: EXAM SETUP -->
+    <div id="modal-exam-setup" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-100 animate-fade-in">
+            <div class="flex items-center justify-between mb-5">
+                <div class="flex items-center gap-2.5">
+                    <div class="p-2 bg-red-100 text-red-700 rounded-xl">
+                        <i data-lucide="sliders" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900">Cấu hình Phòng Thi</h3>
+                </div>
+                <button onclick="closeModal('modal-exam-setup')" class="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">Chọn cấu trúc đề thi</label>
+                    <div class="grid grid-cols-1 gap-2.5">
+                        <label class="flex items-center p-3.5 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 has-[:checked]:border-red-600 has-[:checked]:bg-red-50/40">
+                            <input type="radio" name="exam-preset" value="standard" checked class="w-4 h-4 text-red-600 focus:ring-red-500">
+                            <div class="ml-3">
+                                <div class="text-sm font-bold text-slate-900">Đề thi Chuẩn Tổng Hợp (40 câu - 45 phút)</div>
+                                <div class="text-xs text-slate-500">10 Đúng/Sai + 20 Trắc nghiệm + 6 Nối cột + 4 Điền khuyết</div>
+                            </div>
+                        </label>
+                        <label class="flex items-center p-3.5 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 has-[:checked]:border-red-600 has-[:checked]:bg-red-50/40">
+                            <input type="radio" name="exam-preset" value="quick" class="w-4 h-4 text-red-600 focus:ring-red-500">
+                            <div class="ml-3">
+                                <div class="text-sm font-bold text-slate-900">Thi nhanh 15 phút (20 câu ngẫu nhiên)</div>
+                                <div class="text-xs text-slate-500">Trộn ngẫu nhiên từ tất cả các dạng bài trong đề cương</div>
+                            </div>
+                        </label>
+                        <label class="flex items-center p-3.5 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 has-[:checked]:border-red-600 has-[:checked]:bg-red-50/40">
+                            <input type="radio" name="exam-preset" value="full" class="w-4 h-4 text-red-600 focus:ring-red-500">
+                            <div class="ml-3">
+                                <div class="text-sm font-bold text-slate-900">Thử thách Toàn bộ Đề cương (124 câu - 90 phút)</div>
+                                <div class="text-xs text-slate-500">Kiểm tra toàn diện 100% kiến thức môn học</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="pt-2 flex items-center justify-between bg-slate-50 p-3 rounded-xl border border-slate-200/70">
+                    <span class="text-sm font-medium text-slate-700">Xáo trộn thứ tự câu hỏi</span>
+                    <input type="checkbox" id="shuffle-questions" checked class="w-4 h-4 rounded text-red-600 focus:ring-red-500">
+                </div>
+            </div>
+
+            <div class="mt-6 flex gap-3">
+                <button onclick="closeModal('modal-exam-setup')" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-sm transition">
+                    Hủy
+                </button>
+                <button onclick="startSimulatedExam()" class="flex-1 py-2.5 bg-red-700 hover:bg-red-800 text-white font-bold rounded-xl text-sm shadow-md transition">
+                    Bắt đầu tính giờ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: CONFIRM SUBMIT / EXIT (No native alert/confirm) -->
+    <div id="modal-confirm" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+            <h3 id="confirm-title" class="text-lg font-bold text-slate-900 mb-2">Xác nhận nộp bài?</h3>
+            <p id="confirm-message" class="text-sm text-slate-600 mb-6">Bạn có chắc chắn muốn nộp bài thi ngay bây giờ không?</p>
+            <div class="flex justify-end gap-2.5">
+                <button onclick="closeModal('modal-confirm')" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-sm transition">
+                    Quay lại
+                </button>
+                <button id="confirm-ok-btn" class="px-5 py-2 bg-red-700 hover:bg-red-800 text-white font-semibold rounded-xl text-sm transition">
+                    Đồng ý
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500">
+            Học phần <span class="font-semibold text-slate-700">Đất Nước Trung Quốc Học</span> • Dữ liệu biên soạn chuẩn theo Đề Cương Ôn Tập (127 câu hỏi).
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT APPLICATION LOGIC & QUESTION BANK -->
+    <script>
+        /**
+         * NGÂN HÀNG DỮ LIỆU ĐẦY ĐỦ TỪ ĐỀ CƯƠNG (CÂU 1 - 127)
+         * Lưu ý: Các câu 98, 99, 100 bị trống nội dung trong file PDF gốc nên được bỏ qua.
+         * Các lưu ý đính chính trong file đáp án gốc (câu 124, 125) đều được tích hợp rõ ràng.
+         */
+        const QUESTION_BANK = [
+            // ================= PHẦN 1: ĐÚNG / SAI (1 - 30) =================
+            { id: 1, type: 'tf', q: '中国大陆面积大约960万平方公里，仅次于俄罗斯和加拿大，是世界第三大国。', ans: 'A', note: 'Đúng (对). Diện tích đại lục TQ khoảng 9,6 triệu km², đứng thứ 3 thế giới sau Nga và Canada.' },
+            { id: 2, type: 'tf', q: '中国从南到北分布着赤道带、热带、亚热带、暖温带五个温度带。', ans: 'B', note: 'Sai (错). Từ Nam ra Bắc gồm 5 đới khí hậu: Nhiệt đới (热带), Á nhiệt đới (亚热带), Ôn đới ấm (暖温带), Ôn đới vừa (中温带), Ôn đới lạnh (寒温带) - không có đới xích đạo.' },
+            { id: 3, type: 'tf', q: '中国有许多大江大河，其中最长的河是长江，全长6300公里，是世界上第三大河。', ans: 'A', note: 'Đúng (对). Trường Giang dài 6300km, dài nhất TQ và thứ 3 thế giới (sau sông Nile và Amazon).' },
+            { id: 4, type: 'tf', q: '中国古代历史从大约170万年前的元谋人开始，到1840年的鸦片战争前为止，是中国原始社会、奴隶社会和封建社会的历史。', ans: 'A', note: 'Đúng (对).' },
+            { id: 5, type: 'tf', q: '中国奴隶社会从夏朝开始，到春秋战国时期为止。', ans: 'B', note: 'Sai (错). Xã hội chiếm hữu nô lệ kết thúc vào thời Xuân Thu (thời Chiến Quốc đã bước sang xã hội phong kiến).' },
+            { id: 6, type: 'tf', q: '中国封建社会从春秋战国开始到清鸦片战争前为止。', ans: 'B', note: 'Sai (错). Xã hội phong kiến bắt đầu từ thời Chiến Quốc (战国时期).' },
+            { id: 7, type: 'tf', q: '中国近代史前期从1840年鸦片战争开始，到1919年五四运动前为止。', ans: 'A', note: 'Đúng (对).' },
+            { id: 8, type: 'tf', q: '中国近代史后期从1919年五四运动开始，到1949年中华人民共和国成立前为止。', ans: 'A', note: 'Đúng (对).' },
+            { id: 9, type: 'tf', q: '1949年10月10日，宣告中华人民共和国成立，标志着中国现代史开始，中国从此进入社会主义社会时期。', ans: 'B', note: 'Sai (错). Ngày thành lập nước CHND Trung Hoa là 1/10/1949 (1949年10月1日).' },
+            { id: 10, type: 'tf', q: '中国现有34个省级行政区，包括23个省、5个自治区、4个直辖市和香港、澳门两个特别行政区。', ans: 'A', note: 'Đúng (对).' },
+            { id: 11, type: 'tf', q: '香港特别行政区和澳门直辖市政区属于中央政府直接管辖的一级地方政府。', ans: 'B', note: 'Sai (错). Cả hai đều gọi là Đặc khu hành chính (特别行政区), không phải 澳门直辖市政区.' },
+            { id: 12, type: 'tf', q: '直辖市是直属中央政府管理的行政区，是国家二级行政区。直辖市下辖区和县。中国现有四个直辖市：北京、上海、天津、重庆。', ans: 'B', note: 'Sai (错). Thành phố trực thuộc trung ương là đơn vị hành chính cấp 1 (国家一级行政区), không phải cấp 2.' },
+            { id: 13, type: 'tf', q: '中国传统文化思想是中华民族各种文化精神的统一体。', ans: 'A', note: 'Đúng (对).' },
+            { id: 14, type: 'tf', q: '道家、佛家是中国传统思想体系的基本构成要素，它们有着完善的传授体系、丰富的论著和理论，对后人有重大影响。', ans: 'B', note: 'Sai (错). Thành tố cơ bản của hệ thống tư tưởng truyền thống TQ phải bao gồm Nho - Đạo - Phật (儒家、道家、佛家).' },
+            { id: 15, type: 'tf', q: '道教文化在中国历史上影响最大、延续时间最长，是中国传统思想文化的主体。', ans: 'B', note: 'Sai (错). Văn hóa Nho gia (儒家文化) mới là chủ thể của tư tưởng văn hóa truyền thống TQ.' },
+            { id: 16, type: 'tf', q: '中国的传统思想以儒、佛、道三家为主，其他各家思想流派百花齐放、百家争鸣。', ans: 'A', note: 'Đúng (对).' },
+            { id: 17, type: 'tf', q: '李白(701-762年)被人们尊称为“诗仙”，他的诗歌豪放飘逸、想象奇特，极具浪漫主义色彩。', ans: 'A', note: 'Đúng (对).' },
+            { id: 18, type: 'tf', q: '白居易(772-846年)是继杜甫之后又一位杰出的浪漫主义诗人。', ans: 'B', note: 'Sai (错). Bạch Cư Dị là nhà thơ hiện thực kiệt xuất (现实主义诗人), không phải lãng mạn.' },
+            { id: 19, type: 'tf', q: '中国现有人口排名前三位的省份为广东省、山东省、河南省。', ans: 'A', note: 'Đúng (对).' },
+            { id: 20, type: 'tf', q: '中国的计划生育政策也是独生子女政策。', ans: 'B', note: 'Sai (错). Chính sách kế hoạch hóa gia đình không hoàn toàn đồng nhất với chính sách con một (đã điều chỉnh sang 2 con, 3 con).' },
+            { id: 21, type: 'tf', q: '中国是一个统一的多民族国家，由汉族和56个少数民族组成。', ans: 'B', note: 'Sai (错). Tổng cộng có 56 dân tộc, gồm dân tộc Hán và 55 dân tộc thiểu số (55个少数民族).' },
+            { id: 22, type: 'tf', q: '书院是一种特殊的私学组织，多由官民合办，起源于唐代，盛行于宋代。', ans: 'A', note: 'Đúng (对).' },
+            { id: 23, type: 'tf', q: '1902年，中华民国诞生一个月后成立了中央人民政府教育部。', ans: 'B', note: 'Sai (错). Năm 1949 (sau khi CHND Trung Hoa ra đời 1 tháng) mới thành lập Bộ Giáo dục Chính phủ Nhân dân Trung ương.' },
+            { id: 24, type: 'tf', q: '高考指高等教育入学考试，是考生选择大学和进入大学的资格标准。', ans: 'A', note: 'Đúng (对).' },
+            { id: 25, type: 'tf', q: '1996年，中国的钢产量第一次超过1亿吨，成为世界第二产钢大国。', ans: 'B', note: 'Sai (错). Năm 1996 sản lượng thép TQ vượt 100 triệu tấn và vươn lên đứng THỨ NHẤT thế giới (世界第一产钢大国).' },
+            { id: 26, type: 'tf', q: '从清宣统二年(1911)开始，香港开通了中国第一条地铁线路。', ans: 'B', note: 'Sai (错). Tuyến tàu điện ngầm đầu tiên của TQ là ở Bắc Kinh (năm 1969).' },
+            { id: 27, type: 'tf', q: '上海地铁第一条线路上海地铁1号线于1993年5月28日正式运营，使上海成为中国内地第三座开通地铁的城市。', ans: 'A', note: 'Đúng (对). Sau Bắc Kinh và Thiên Tân.' },
+            { id: 28, type: 'tf', q: '丝绸的发明促进了中国和世界各国的友好往来。', ans: 'A', note: 'Đúng (对).' },
+            { id: 29, type: 'tf', q: '秦始皇墓兵马俑坑，位于江西省西安市附近，建于公元前3世纪。', ans: 'B', note: 'Sai (错). Tây An thuộc tỉnh THIỂM TÂY (陕西省), không phải Giang Tây (江西省).' },
+            { id: 30, type: 'tf', q: '造纸术大约在公元4世纪传入朝鲜、越南，7世纪传到日本和阿拉伯地区，8世纪传到欧洲和非洲。', ans: 'B', note: 'Sai (错). Kỹ thuật làm giấy truyền sang Nhật Bản vào thế kỷ 7, sang Ả Rập thế kỷ 8, sang châu Âu và châu Phi thế kỷ 12.' },
+
+            // ================= PHẦN 2: TRẮC NGHIỆM (31 - 85) =================
+            { id: 31, type: 'mc', q: '中国领土的最北端是漠河以北的______，最南端在海南岛。', options: { A: '乌苏里江', B: '黑龙江', C: '哈尔滨市', D: '黑龙江江心' }, ans: 'D' },
+            { id: 32, type: 'mc', q: '中国领土的最东端在黑龙江与______汇合处。', options: { A: '乌苏里江', B: '黑龙江', C: '黑龙江江心', D: '苏台和' }, ans: 'A' },
+            { id: 33, type: 'mc', q: '中国领土的最西端是______。', options: { A: '青藏高原', B: '帕米尔高原', C: '云贵高原', D: '黄土高原' }, ans: 'B' },
+            { id: 34, type: 'mc', q: '中国的四大淡水湖泊是______。', options: { A: '太湖、鄱阳湖、洞庭湖、巢湖', B: '太湖、巢湖、洞庭湖、洪泽湖', C: '太湖、鄱阳湖、巢湖、洪泽湖', D: '太湖、鄱阳湖、洞庭湖、洪泽湖' }, ans: 'D' },
+            { id: 35, type: 'mc', q: '中国最著名的四大草原分别是______。', options: { A: '呼伦贝尔大草原、锡林郭勒大草原、新疆伊犁草原、祁连山草原', B: '呼伦贝尔大草原、锡林郭勒大草原、新疆伊犁草原、西藏那曲高寒草原', C: '呼伦贝尔大草原、锡林郭勒大草原、祁连山草原、西藏那曲高寒草原', D: '呼伦贝尔大草原、祁连山草原、新疆伊犁草原、西藏那曲高寒草原' }, ans: 'B' },
+            { id: 36, type: 'mc', q: '目前中国的森林面积为1.95亿公顷，列世界______。', options: { A: '第一位', B: '第四位', C: '第五位', D: '第六位' }, ans: 'C' },
+            { id: 37, type: 'mc', q: '战国时期，经过无数次战争，诸侯国的数量大大减少，最后只剩下实力最强的七个国家，即______。', options: { A: '汉、齐、楚、燕、赵、魏、秦', B: '韩、齐、楚、燕、赵、魏、秦', C: '韩、齐、楚、汉、赵、魏、秦', D: '韩、齐、吴、燕、赵、魏、秦' }, ans: 'B' },
+            { id: 38, type: 'mc', q: '公元前221年______统一中国，他把三皇五帝的尊称合起来，称号皇帝，他是中国第一代皇帝，所以叫始皇帝。', options: { A: '子婴', B: '秦二世', C: '秦王嬴政', D: '刘邦' }, ans: 'C' },
+            { id: 39, type: 'mc', q: '三国时期，______争夺天下，各种大小战争不断发生。', options: { A: '魏、蜀、吴三国', B: '秦、魏、吴三国', C: '魏、蜀、秦三国', D: '魏、赵、吴三国' }, ans: 'A' },
+            { id: 40, type: 'mc', q: '______的基本内容是没收地主阶级的土地，分配给无地少地的农民，把封建剥削的土地所有制改变为农民的土地所有制。', options: { A: '土地改革', B: '土地革命', C: '土地战争', D: '土地改良' }, ans: 'A' },
+            { id: 41, type: 'mc', q: '为了迅速改变中国贫穷落后的面貌，在全国范围内发动了______。', options: { A: '文化革命', B: '第一个五年计划', C: '“大跃进”运动', D: '改革开放' }, ans: 'C' },
+            { id: 42, type: 'mc', q: '1966年5月到1976年10月是文化大革命时期，这场文化大革命是由______发动和领导的。', options: { A: '周恩来', B: '毛泽东', C: '知识分子', D: '文化革命者' }, ans: 'B' },
+            { id: 43, type: 'mc', q: '______是中国社会主义改革开放和现代化建设的总设计师，中国特色社会主义道路的开创者。', options: { A: '邓小平', B: '毛泽东', C: '江泽民', D: '胡锦涛' }, ans: 'A' },
+            { id: 44, type: 'mc', q: '1980年5月，中共中央和国务院决定将______这四个出口特区改称为经济特区。', options: { A: '深圳、珠海、汕头和澳门', B: '深圳、珠海、汕头和厦门', C: '深圳、香港、汕头和厦门', D: '深圳、珠海、天津和厦门' }, ans: 'B' },
+            { id: 45, type: 'mc', q: '中国第一伟人是______。', options: { A: '周恩来', B: '邓小平', C: '习近平', D: '毛泽东' }, ans: 'D' },
+            { id: 46, type: 'mc', q: '中国第一任总理是______。', options: { A: '毛泽东', B: '邓小平', C: '周恩来', D: '蒋介石' }, ans: 'C' },
+            { id: 47, type: 'mc', q: '中国宪法规定：“中华人民共和国实行的是______，中华人民共和国的一切权力属于人民；人民行使国家权力的机关是全国人民代表大会和地方各级人民代表大会。”', options: { A: '人民代表大会制度', B: '中国共产党领导之下的社会主义国家', C: '民主社会主义国家', D: '一国两制' }, ans: 'A' },
+            { id: 48, type: 'mc', q: '全国人民代表大会和地方各级人民代表大会都由______选举产生，对人民负责，受人民监督。', options: { A: '中国共产党', B: '中共中央委员会', C: '国家主席', D: '民主' }, ans: 'D' },
+            { id: 49, type: 'mc', q: '______是指根据国家宪法和有关法律，通过行政机关对国家政治、经济、文化、军事、外交等各方面事务进行管理的组织体系及宏观管理规范的总和。', options: { A: '国家行政制度', B: '国家政治制度', C: '国家民主制度', D: '国家政府制度' }, ans: 'A' },
+            { id: 50, type: 'mc', q: '中国政治制度是指______中华人民共和国成立以来，在中国大陆实行的，规范中华人民共和国国家政权、政府制度、国家与社会关系等一系列根本问题的法律、体制、规则和惯例。', options: { A: '1949年10月', B: '1978年12月', C: '1966年10月', D: '1997年10月' }, ans: 'A' },
+            { id: 51, type: 'mc', q: '孔子的思想涵盖政治、道德、教育、宗教、艺术等多方面，其思想核心是______。', options: { A: '“仁”和“礼”', B: '“仁”、“礼”和“义”', C: '“仁”、“礼”、“义”和“知”', D: '“仁”、“礼”、“义”、“知”和“信”' }, ans: 'A' },
+            { id: 52, type: 'mc', q: '孟子主张______，认为人天生都是善良的。', options: { A: '“善良论”', B: '“性恶论”', C: '“性善论”', D: '“善待论”' }, ans: 'C' },
+            { id: 53, type: 'mc', q: '西汉中期，______为代表的儒家学派以孔孟学说为主，建立了汉代儒学。', options: { A: '孟子', B: '荀子', C: '董仲舒', D: '老子' }, ans: 'C' },
+            { id: 54, type: 'mc', q: '《诗经》里的诗都是配合音乐写的歌词，按音乐和内容的不同，可以分为______三类。', options: { A: '“赋”“雅”“颂”', B: '“风”“雅”“颂”', C: '“风”“赋”“颂”', D: '“风”“雅”“赋”' }, ans: 'B' },
+            { id: 55, type: 'mc', q: '李白(701-762年)被人们尊称为______，他的诗歌豪放飘逸、想象奇特，极具浪漫主义色彩。', options: { A: '“诗仙”', B: '“诗人”', C: '“诗祖”', D: '“诗圣”' }, ans: 'A' },
+            { id: 56, type: 'mc', q: '杜甫(712-770年)是中国伟大的现实主义诗人，他用诗歌创作抒发忧国忧民之心，被后人尊称为______。', options: { A: '“诗仙”', B: '“诗人”', C: '“诗祖”', D: '“诗圣”' }, ans: 'D' },
+            { id: 57, type: 'mc', q: '中国人的传统观念是______，这一度使得人口增长过快、人口数量过多。', options: { A: '“早生贵子”、“多子多福”', B: '“早生贵子”、“多子多乐”', C: '“早生贵子”、“多子多好”', D: '“早生贵子”、“多子多财”' }, ans: 'A' },
+            { id: 58, type: 'mc', q: '中国的计划生育政策是：______。', options: { A: '晚婚、晚育、多生、优生', B: '早婚、晚育、少生、优生', C: '晚婚、早育、少生、优生', D: '晚婚、晚育、少生、优生' }, ans: 'D' },
+            { id: 59, type: 'mc', q: '______1月1日，修订后的《中华人民共和国人口和计划生育法》第十八条第一款规定：“国家提倡一对夫妻生育两个子女。”', options: { A: '2014年', B: '2015年', C: '2016年', D: '2017年' }, ans: 'C' },
+            { id: 60, type: 'mc', q: '壮族以农业为主，壮族人喜爱唱歌，壮乡有______之称。', options: { A: '“歌的海洋”', B: '“高原之舟”', C: '“马背民族”', D: '“足球之乡”' }, ans: 'A' },
+            { id: 61, type: 'mc', q: '中国的民族分布形成了以______为主体、各民族“大杂居、小聚居”的分布格局。', options: { A: '汉族和壮族', B: '汉族和满族', C: '汉族', D: '少数民族' }, ans: 'C' },
+            { id: 62, type: 'mc', q: '______是中国少数民族分布最集中的地区。', options: { A: '西北、西南及东北地区', B: '西北、西藏及东北地区', C: '西北、新疆及东北地区', D: '西北、西南及岛屿地区' }, ans: 'A' },
+            { id: 63, type: 'mc', q: '西周时期，______内容主要以礼、乐为中心，还包括射、御、书、数，这六门课统称“六艺”。', options: { A: '官学教学', B: '私学教学', C: '教育', D: '教学' }, ans: 'A' },
+            { id: 64, type: 'mc', q: '自______大力推崇儒家文化开始，以孔子为代表的儒家思想和经典，成为中国封建社会教育的主要内容。', options: { A: '汉少帝刘弘', B: '汉景帝刘启', C: '汉武帝刘彻', D: '汉昭帝刘弗陵' }, ans: 'C' },
+            { id: 65, type: 'mc', q: '私学教育在春秋时期开始的，______首创私学，使平民受教育成为可能。', options: { A: '孟子', B: '孔子', C: '荀子', D: '董仲舒' }, ans: 'B' },
+            { id: 66, type: 'mc', q: '自______以后，私学成为中国封建教育制度的重要组成部分。', options: { A: '夏代', B: '商代', C: '秦代', D: '汉代' }, ans: 'D' },
+            { id: 67, type: 'mc', q: '1898年，清政府创办______，这是中国第一所国立大学，它的成立标志着中国近代高等教育的开端。', options: { A: '京师大学堂', B: '北师大学堂', C: '北京大学堂', D: '清华大学堂' }, ans: 'A' },
+            { id: 68, type: 'mc', q: '义务教育一般为9年，基本上以“六三制”为主，多种学制并存，其中“六三制”是______。', options: { A: '初中阶段六年，高中阶段三年', B: '初中阶段六年，大学阶段三年', C: '高中阶段六年，大学阶段三年', D: '小学阶段六年，初中阶段三年' }, ans: 'D' },
+            { id: 69, type: 'mc', q: '中等职业教育是目前中国职业教育的主体，主要由中等职业学校实施，招生对象主要是______学员，基本学制以三年制为主。', options: { A: '高中毕业生和具有高中同等学力', B: '初中毕业生和具有初中同等学力', C: '初中毕业生和具有高中同等学力', D: '初中毕业生和具有大学同等学力' }, ans: 'B' },
+            { id: 70, type: 'mc', q: '中国高等教育主要包括普通高等学校和成人高等教育，其中普通高等学校教育指______等高学历层次的教育。', options: { A: '高等、本科、研究生', B: '中等职业、本科、研究生', C: '高中、专科、本科、研究生', D: '专科、本科、研究生' }, ans: 'D' },
+            { id: 71, type: 'mc', q: '改革开放以来，中国国内生产总值以年均8.1%的速度增长，2012年，国内生产总值为51.9万亿元，居世界______。', options: { A: '第一位', B: '第二位', C: '第三位', D: '第四位' }, ans: 'B' },
+            { id: 72, type: 'mc', q: '1949年以来，中国人均国内生产总值不断增长，由低收入国家上升到______行列。', options: { A: '世界发达', B: '世界发展中', C: '世界中等偏下收入国家', D: '世界高等' }, ans: 'C' },
+            { id: 73, type: 'mc', q: '中国依靠自己的力量，成功解决了13亿人的吃饭问题，粮食、蔬菜、水果、肉类和水产等产量连续多年居______。', options: { A: '世界第一位', B: '世界第二位', C: '世界第三位', D: '世界第四位' }, ans: 'A' },
+            { id: 74, type: 'mc', q: '中国是蔬菜生产大国，1992年以来，中国的蔬菜总产量居______。', options: { A: '世界第一位', B: '世界第二位', C: '世界第三位', D: '世界第四位' }, ans: 'A' },
+            { id: 75, type: 'mc', q: '中国的肉、蛋总产量都居______。', options: { A: '世界第一位', B: '世界第二位', C: '世界第三位', D: '世界第四位' }, ans: 'A' },
+            { id: 76, type: 'mc', q: '中国是世界上______研制和发射人造地球卫星的国家。', options: { A: '第二个独立自主', B: '第三个独立自主', C: '第四个独立自主', D: '第五个独立自主' }, ans: 'D' },
+            { id: 77, type: 'mc', q: '中国是世界上______掌握卫星回收技术的国家。', options: { A: '第一个', B: '第二个', C: '第三个', D: '第四个' }, ans: 'C' },
+            { id: 78, type: 'mc', q: '特别是高速铁路从无到有，到2012年底，高铁运营里程达到9356公里，居______。', options: { A: '世界第一位', B: '世界第二位', C: '世界第三位', D: '世界第四位' }, ans: 'A' },
+            { id: 79, type: 'mc', q: '中国古代的四大发明是指______。', options: { A: '造纸术、火光、指南针和印刷术', B: '造纸术、火药、指南针和印刷术', C: '造字术、火药、金针和印刷术', D: '造纸术、弹药、指南针和印刷术' }, ans: 'B' },
+            { id: 80, type: 'mc', q: '中国早在______就有天文现象的记录，在《夏书》中有关于日食的记录，是世界上最早的日食记录。', options: { A: '商代', B: '夏代', C: '夏代之前', D: '商代之前' }, ans: 'B' },
+            { id: 81, type: 'mc', q: '______出现了世界上最早的天文学著作《甘石星经》。', options: { A: '战国时期', B: '春秋时期', C: '西汉时期', D: '东汉时期' }, ans: 'A' },
+            { id: 82, type: 'mc', q: '1964年，中国第一颗原子弹装置爆炸成功，这是中国成功进行的第一次核试验，中国成为世界上第______个拥有核武器的国家。', options: { A: '第四', B: '第五', C: '第六', D: '第三' }, ans: 'B' },
+            { id: 83, type: 'mc', q: '______，中国成功研制出了基因重组人胰岛素并投放市场，从此，中国成为世界上第三个能够生产销售基因重组人胰岛素的国家。', options: { A: '1986年', B: '1987年', C: '1988年', D: '1989年' }, ans: 'C' },
+            { id: 84, type: 'mc', q: '1981年，______教授带领课题研究小组，主持研制成功了中国第一台计算机汉字激光照排系统原理型样机。', options: { A: '李四光', B: '邓稼先', C: '钱学森', D: '王选' }, ans: 'D' },
+            { id: 85, type: 'mc', q: '杂交水稻被认为是解决世界型饥饿问题的法宝，被称赞为______。', options: { A: '“第一次绿色革命”', B: '“第二次绿色革命”', C: '“第三次绿色革命”', D: '“第四次绿色革命”' }, ans: 'B' },
+
+            // ================= PHẦN 3: NỐI CỘT (86 - 115, trừ 98-100 trống) =================
+            {
+                id: 86, type: 'match', title: 'Nối cột tương ứng (Các điểm cực địa lý Trung Quốc)',
+                left: ['1. 中国领土的最东端', '2. 中国领土的最西端', '3. 中国领土的最南端', '4. 中国领土的最北端', '5. 中国领土的最高点'],
+                right: { A: '海南岛', B: '漠河以北的黑龙江江心', C: '黑龙江省黑龙江与乌苏里江汇合处', D: '帕米尔高原与塔吉克斯坦接壤处', E: '喜马拉雅山的主峰珠穆朗玛峰' },
+                ans: ['C', 'D', 'A', 'B', 'E']
+            },
+            {
+                id: 87, type: 'match', title: 'Nối cột tương ứng (Các bậc địa hình Trung Quốc)',
+                left: ['1. 中国第一级阶梯', '2. 第二级阶梯', '3. 第三级阶梯', '4. 第四级阶梯', '5. 中国领土的最低点'],
+                right: { A: '高原和盆地地区', B: '青藏高原', C: '大陆架和岛屿带', D: '吐鲁番盆地内的艾丁湖', E: '平原' },
+                ans: ['B', 'A', 'E', 'C', 'D']
+            },
+            {
+                id: 88, type: 'match', title: 'Nối cột tương ứng (Vị trí các cao nguyên)',
+                left: ['1. 青藏高原', '2. 帕米尔高原', '3. 内蒙古高原', '4. 黄土高原', '5. 云贵高原'],
+                right: { A: '中亚东南部', B: '中国西南边境', C: '中国云南和贵州两省', D: '内蒙古自治区', E: '中国中部偏北部' },
+                ans: ['B', 'A', 'D', 'E', 'C']
+            },
+            {
+                id: 89, type: 'match', title: 'Nối cột tương ứng (Vị trí các hồ nước ngọt lớn)',
+                left: ['1. 太湖', '2. 鄱阳湖', '3. 洞庭湖', '4. 洪泽湖', '5. 巢湖'],
+                right: { A: '江西省北部', B: '江苏省南部', C: '江苏省西部', D: '安徽省中部', E: '湖南省北部' },
+                ans: ['B', 'A', 'E', 'C', 'D']
+            },
+            {
+                id: 90, type: 'match', title: 'Nối cột tương ứng (Thứ hạng tài nguyên Trung Quốc)',
+                left: ['1. 河流', '2. 耕地', '3. 森林', '4. 草原', '5. 大陆面积'],
+                right: { A: '第三位', B: '第五位', C: '第二位', D: '第四位', E: '最多国家之一' },
+                ans: ['E', 'D', 'B', 'C', 'A']
+            },
+            {
+                id: 91, type: 'match', title: 'Nối cột tương ứng (Tên viết tắt thành phố / đặc khu)',
+                left: ['1. 北京', '2. 上海', '3. 天津', '4. 重庆', '5. 澳门'],
+                right: { A: '沪', B: '京', C: '渝', D: '澳', E: '津' },
+                ans: ['B', 'A', 'E', 'C', 'D']
+            },
+            {
+                id: 92, type: 'match', title: 'Nối cột tương ứng (Triều đại và người sáng lập)',
+                left: ['1. 司马炎', '2. 隋朝', '3. 李渊', '4. 赵匡胤', '5. 明朝'],
+                right: { A: '唐朝', B: '晋朝', C: '杨坚', D: '朱元璋', E: '宋朝' },
+                ans: ['B', 'C', 'A', 'E', 'D']
+            },
+            {
+                id: 93, type: 'match', title: 'Nối cột tương ứng (Các nước và người sáng lập)',
+                left: ['1. 蜀国', '2. 吴国', '3. 魏国', '4. 楚国', '5. 燕国'],
+                right: { A: '周文王', B: '刘备', C: '熊绎', D: '曹操', E: '孙权' },
+                ans: ['B', 'E', 'D', 'C', 'A']
+            },
+            {
+                id: 94, type: 'match', title: 'Nối cột tương ứng (Nhân vật và sự kiện lịch sử)',
+                left: ['1. 毛泽东', '2. 习近平', '3. 邓小平', '4. 洪秀全', '5. 孙中山'],
+                right: { A: '改革开放', B: '太平天国运动', C: '辛亥革命', D: '文化大革命', E: '中美贸易战争' },
+                ans: ['D', 'E', 'A', 'B', 'C']
+            },
+            {
+                id: 95, type: 'match', title: 'Nối cột tương ứng (Tỉnh và tên viết tắt - Phần 1)',
+                left: ['1. 河北', '2. 山西', '3. 辽宁', '4. 吉林', '5. 黑龙江'],
+                right: { A: '晋', B: '辽', C: '冀', D: '黑', E: '吉' },
+                ans: ['C', 'A', 'B', 'E', 'D']
+            },
+            {
+                id: 96, type: 'match', title: 'Nối cột tương ứng (Tỉnh và thủ phủ)',
+                left: ['1. 浙江', '2. 吉林', '3. 安徽', '4. 河南', '5. 广东'],
+                right: { A: '广州市', B: '合肥市', C: '长春市', D: '杭州市', E: '郑州市' },
+                ans: ['D', 'C', 'B', 'E', 'A']
+            },
+            {
+                id: 97, type: 'match', title: 'Nối cột tương ứng (Tỉnh và tên viết tắt - Phần 2)',
+                left: ['1. 江苏', '2. 山东', '3. 广东', '4. 青海', '5. 台湾'],
+                right: { A: '粤', B: '苏', C: '鲁', D: '台', E: '青' },
+                ans: ['B', 'C', 'A', 'E', 'D']
+            },
+            {
+                id: 101, type: 'match', title: 'Nối cột tương ứng (Lễ hội truyền thống và tên gọi khác)',
+                left: ['1. 端午节', '2. 七夕节', '3. 中秋节', '4. 清明节', '5. 元宵节'],
+                right: { A: '“踏青节”', B: '“卫生节”', C: '“上元节”', D: '“乞巧节”', E: '“团圆节”' },
+                ans: ['B', 'D', 'E', 'A', 'C']
+            },
+            {
+                id: 102, type: 'match', title: 'Nối cột tương ứng (Lâm viên nổi tiếng và địa điểm)',
+                left: ['1. 拙政园', '2. 颐和园', '3. 避暑山庄', '4. 豫园', '5. 清晖园'],
+                right: { A: '广东省佛山市顺德区', B: '上海市', C: '北京市海淀区', D: '江苏省苏州市', E: '河北省承德市' },
+                ans: ['D', 'C', 'E', 'B', 'A']
+            },
+            {
+                id: 103, type: 'match', title: 'Nối cột tương ứng (Loại hình nghệ thuật và thời kỳ)',
+                left: ['1. 京剧', '2. 影视', '3. 杂剧', '4. 电视', '5. 戏剧'],
+                right: { A: '元代', B: '1840年前后', C: '1896年', D: '隋唐时期', E: '20世纪50年代' },
+                ans: ['B', 'C', 'A', 'E', 'D']
+            },
+            {
+                id: 104, type: 'match', title: 'Nối cột tương ứng (Dân tộc thiểu số và nơi cư trú)',
+                left: ['1. 满族', '2. 黎族', '3. 傣族', '4. 毛南族', '5. 土族'],
+                right: { A: '青海省', B: '东北三省', C: '广西省', D: '海南岛', E: '云南省' },
+                ans: ['B', 'D', 'E', 'C', 'A']
+            },
+            {
+                id: 105, type: 'match', title: 'Nối cột tương ứng (Dân tộc và lễ hội đặc trưng)',
+                left: ['1. 傣族', '2. 蒙古族', '3. 藏族', '4. 土家族', '5. 彝族'],
+                right: { A: '白节', B: '泼水节', C: '火把节', D: '林卡节和雪顿节', E: '土家年' },
+                ans: ['B', 'A', 'D', 'E', 'C']
+            },
+            {
+                id: 106, type: 'match', title: 'Nối cột tương ứng (Dân tộc và danh xưng)',
+                left: ['1. 壮族', '2. 朝鲜族', '3. 水族', '4. 锡伯族', '5. 达斡尔族'],
+                right: { A: '“足球之乡”', B: '“曲棍球之乡”', C: '“歌的海洋”', D: '“鱼米之乡”', E: '“射箭民族”' },
+                ans: ['C', 'A', 'D', 'E', 'B']
+            },
+            {
+                id: 107, type: 'match', title: 'Nối cột tương ứng (Mốc thời gian và chính sách giáo dục)',
+                left: ['1. 1949年', '2. 1986年', '3. 2007年', '4. 2010年', '5. 2015年'],
+                right: { A: '小学和初中属于义务教育', B: '全国普遍实行免费义务教育', C: '中国中央人民政府教育部', D: '“免杂费、免书本费、逐步补助寄宿生”政策', E: '农村地区实现免费义务教育' },
+                ans: ['C', 'A', 'D', 'E', 'B']
+            },
+            {
+                id: 108, type: 'match', title: 'Nối cột tương ứng (Mốc thời gian và trường học)',
+                left: ['1. 1862年', '2. 1898年', '3. 1901年', '4. 1912年', '5. 1928年'],
+                right: { A: '山东大学', B: '京师大学堂', C: '清华大学', D: '洋学堂', E: '北京大学' },
+                ans: ['D', 'B', 'A', 'E', 'C']
+            },
+            {
+                id: 109, type: 'match', title: 'Nối cột tương ứng (Mốc sự kiện giáo dục)',
+                left: ['1. 1901年', '2. 1905年', '3. 1949年', '4. 1986年', '5. 2015年'],
+                right: { A: '学前教育', B: '山东大学', C: '义务教育', D: '免费义务教育', E: '科举制度' },
+                ans: ['B', 'E', 'A', 'C', 'D']
+            },
+            {
+                id: 110, type: 'match', title: 'Nối cột tương ứng (Thời kỳ và loại hình nhà ở)',
+                left: ['1. 20世纪50年代', '2. 20世纪60年代', '3. 文革期间', '4. 20世纪80年代', '5. 21世纪'],
+                right: { A: '三代人住10平方米房子', B: '平房', C: '“套筒房”', D: '别墅', E: '“简易楼”' },
+                ans: ['B', 'E', 'A', 'C', 'D']
+            },
+            {
+                id: 111, type: 'match', title: 'Nối cột tương ứng (Thập niên và trang phục)',
+                left: ['1. 50年代', '2. 60年代', '3. 60年代后期', '4. 80年代', '5. 90年代'],
+                right: { A: '如露脐装、吊带衫、松糕鞋', B: '喇叭裤、蝙蝠衫、健美裤', C: '工装裤、蓝色或灰色的衣服', D: '草绿色军装，留短发', E: '布拉吉、列宁装、中山装' },
+                ans: ['E', 'C', 'D', 'B', 'A']
+            },
+            {
+                id: 112, type: 'match', title: 'Nối cột tương ứng (Xếp hạng GDP danh nghĩa 2019)',
+                left: ['1. 2019年名义GDP居世界第一位', '2. 2019年名义GDP居世界第二位', '3. 2019年名义GDP居世界第三位', '4. 2019年名义GDP居世界第四位', '5. 2019年名义GDP居世界第五位'],
+                right: { A: '日本', B: '德国', C: '印度', D: '中国', E: '美国' },
+                ans: ['E', 'D', 'A', 'B', 'C']
+            },
+            {
+                id: 113, type: 'match', title: 'Nối cột tương ứng (Tác phẩm y học cổ truyền và thời kỳ)',
+                left: ['1. 战国时期', '2. 东汉时期', '3. 东汉末年', '4. 明朝时期', '5. 西晋时期'],
+                right: { A: '《针灸甲乙经》', B: '《神农本草经》', C: '《伤寒杂病论》', D: '《黄帝内经》', E: '《本草纲目》' },
+                ans: ['D', 'B', 'C', 'E', 'A']
+            },
+            {
+                id: 114, type: 'match', title: 'Nối cột tương ứng (Mốc năm và thành tựu KHKT - Phần 1)',
+                left: ['1. 1964年', '2. 1967年', '3. 1970年', '4. 1991年', '5. 2011年'],
+                right: { A: '第一颗人造地球卫星“东方红一号”', B: '第一颗原子弹', C: '第一颗氢弹爆炸', D: '第一座核电站', E: '第一个目标飞行器“天宫一号”' },
+                ans: ['B', 'C', 'A', 'D', 'E']
+            },
+            {
+                id: 115, type: 'match', title: 'Nối cột tương ứng (Mốc năm và thành tựu khoa học - Phần 2)',
+                left: ['1. 1964年', '2. 1965年', '3. 1988年', '4. 1991年', '5. 2011年'],
+                right: { A: '牛胰岛素', B: '基因重组人胰岛素', C: '第一颗原子弹', D: '第一个目标飞行器“天宫一号”', E: '第一座核电站' },
+                ans: ['C', 'A', 'B', 'E', 'D']
+            },
+
+            // ================= PHẦN 4: ĐIỀN KHUYẾT (116 - 127) =================
+            {
+                id: 116, type: 'fill',
+                q: '1978年12月，18位农民冒着极大的风险，秘密签订______，决定把村子里的土地分开承包，拉开了中国农村改革的序幕。',
+                ans: '契约',
+                hints: ['契约', '合同', '协议', '条约']
+            },
+            {
+                id: 117, type: 'fill',
+                q: '1978年12月，______的18位农民冒着极大的风险，秘密签订契约，决定把村子里的土地分开承包，拉开了中国农村改革的序幕。',
+                ans: '小岗村',
+                hints: ['小岗村', '华西村', '大寨村', '南街村']
+            },
+            {
+                id: 118, type: 'fill',
+                q: '中央政府在香港和澳门实行______的方针，即：在一个中国的前提下，国家的主体坚持社会主义制度；香港、澳门作为特别行政区，保持原有的资本主义制度不变，两种制度长期并存，和平共处，共同发展。',
+                ans: '一国两制',
+                hints: ['一国两制', '改革开放', '和平共处', '高度自治']
+            },
+            {
+                id: 119, type: 'fill',
+                q: '我国现行的国家______为：国务院、省（自治区、直辖市）、县（自治县、县级市、市辖区、旗、自治旗）、乡（镇、民族乡、苏木）人民政府。',
+                ans: '行政机关体系',
+                hints: ['行政机关体系', '政治制度', '司法制度', '权力机关']
+            },
+            {
+                id: 120, type: 'fill',
+                q: '______是指人民法院、人民检察院、公安机关以及司法行政机关的组织制度和执行司法职能的活动的制度。',
+                ans: '司法制度',
+                hints: ['司法制度', '行政制度', '政治制度', '法律体系']
+            },
+            {
+                id: 121, type: 'fill',
+                q: '中国人民______是中国人民爱国统一战线的组织，是中国共产党领导的多党合作和政治协商的重要机构，是中国政治生活中发扬社会主义民主的一种重要形式。',
+                ans: '政治协商会议',
+                hints: ['政治协商会议', '代表大会', '民主党派', '统一战线']
+            },
+            {
+                id: 122, type: 'fill',
+                q: '以儒学为代表的中国传统文化，给他们带去了文字和先进哲学、伦理、政治思想和统治经验，形成了巨大的______。',
+                ans: '汉文化圈',
+                hints: ['汉文化圈', '儒家文化圈', '中华文明', '丝绸之路']
+            },
+            {
+                id: 123, type: 'fill',
+                q: '法家主张“以法治国”，非常反对儒家用______来治理国家的主张，认为一个国家只有依靠法律才能越来越强大。',
+                ans: '礼',
+                hints: ['礼', '仁', '德', '义']
+            },
+            {
+                id: 124, type: 'fill',
+                q: '______的核心思想是：“不立文字，教外别传；直指人心，见性成佛。”',
+                ans: '禅宗',
+                hints: ['禅宗', '道教', '儒家', '净土宗'],
+                note: 'Lưu ý: Bản gốc đề cương in nhầm là 神宗, đáp án chuẩn xác là 禅宗 (Thiền tông).'
+            },
+            {
+                id: 125, type: 'fill',
+                q: '中国婚姻法规定：“结婚年龄，男不得早于______，女不得早于______。” (Nhập cách nhau bởi dấu chấm phẩy, VD: 22周岁;20周岁)',
+                ans: '22周岁;20周岁',
+                altAns: ['22周岁；20周岁', '22;20', '22岁;20岁'],
+                hints: ['22周岁;20周岁', '20周岁;18周岁', '24周岁;22周岁', '25周岁;23周岁'],
+                note: 'Nam không sớm hơn 22 tuổi (22周岁), nữ không sớm hơn 20 tuổi (20周岁).'
+            },
+            {
+                id: 126, type: 'fill',
+                q: '______是中国古今各民族的总称。',
+                ans: '中华民族',
+                hints: ['中华民族', '华夏民族', '炎黄子孙', '汉族']
+            },
+            {
+                id: 127, type: 'fill',
+                q: '中国实行______、民族区域自治、尊重少数民族风俗习惯和宗教信仰自由等民族政策。',
+                ans: '民族平等和民族团结',
+                hints: ['民族平等和民族团结', '共同富裕', '一国两制', '民族融合']
+            }
+        ];
+
+        // ================= APPLICATION STATE =================
+        let appState = {
+            mode: 'study', // 'study' | 'exam' | 'review'
+            questions: [],
+            currentIndex: 0,
+            userAnswers: {}, // { questionId: answer }
+            flags: {},       // { questionId: boolean }
+            instantFeedback: true,
+            timerInterval: null,
+            secondsRemaining: 0,
+            totalSeconds: 0,
+            mistakes: JSON.parse(localStorage.getItem('cn_study_mistakes') || '[]')
+        };
+
+        // Initialize Lucide icons & Home view on load
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            updateMistakesUI();
+        });
+
+        // ================= VIEW NAVIGATION =================
+        function switchView(viewName) {
+            ['home', 'workspace', 'result'].forEach(v => {
+                document.getElementById(`view-${v}`).classList.add('hidden');
+            });
+            document.getElementById(`view-${viewName}`).classList.remove('hidden');
+
+            // Update active nav styling
+            document.getElementById('nav-home').className = viewName === 'home'
+                ? 'px-3 py-2 rounded-lg text-sm font-medium bg-white/20 text-white transition flex items-center gap-1.5'
+                : 'px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/10 text-red-50 transition flex items-center gap-1.5';
+
+            if (viewName === 'home') {
+                stopTimer();
+                updateMistakesUI();
+            }
+            lucide.createIcons();
+        }
+
+        function updateMistakesUI() {
+            const card = document.getElementById('mistakes-card');
+            const countSpan = document.getElementById('mistake-count');
+            if (appState.mistakes.length > 0) {
+                card.classList.remove('hidden');
+                countSpan.textContent = appState.mistakes.length;
+            } else {
+                card.classList.add('hidden');
+            }
+        }
+
+        function clearMistakes() {
+            appState.mistakes = [];
+            localStorage.setItem('cn_study_mistakes', '[]');
+            updateMistakesUI();
+        }
+
+        function recordMistake(qId, isCorrect) {
+            if (!isCorrect) {
+                if (!appState.mistakes.includes(qId)) {
+                    appState.mistakes.push(qId);
+                    localStorage.setItem('cn_study_mistakes', JSON.stringify(appState.mistakes));
+                }
+            } else {
+                // Remove from mistakes if answered correctly in study mode
+                if (appState.mode === 'study') {
+                    appState.mistakes = appState.mistakes.filter(id => id !== qId);
+                    localStorage.setItem('cn_study_mistakes', JSON.stringify(appState.mistakes));
+                }
+            }
+        }
+
+        // ================= STUDY MODE =================
+        function startStudyMode(category) {
+            let filtered = [];
+            let title = '';
+
+            if (category === 'all') {
+                filtered = [...QUESTION_BANK];
+                title = 'Toàn bộ đề cương (124 câu)';
+            } else if (category === 'tf') {
+                filtered = QUESTION_BANK.filter(q => q.type === 'tf');
+                title = 'Phần 1: Đúng / Sai (Câu 1 – 30)';
+            } else if (category === 'mc') {
+                filtered = QUESTION_BANK.filter(q => q.type === 'mc');
+                title = 'Phần 2: Trắc nghiệm (Câu 31 – 85)';
+            } else if (category === 'match') {
+                filtered = QUESTION_BANK.filter(q => q.type === 'match');
+                title = 'Phần 3: Nối cột (Câu 86 – 115)';
+            } else if (category === 'fill') {
+                filtered = QUESTION_BANK.filter(q => q.type === 'fill');
+                title = 'Phần 4: Điền khuyết (Câu 116 – 127)';
+            } else if (category === 'mistakes') {
+                filtered = QUESTION_BANK.filter(q => appState.mistakes.includes(q.id));
+                title = `Ôn tập câu hay sai (${filtered.length} câu)`;
+            }
+
+            if (filtered.length === 0) {
+                switchView('home');
+                return;
+            }
+
+            stopTimer();
+            appState.mode = 'study';
+            appState.questions = filtered;
+            appState.currentIndex = 0;
+            appState.userAnswers = {};
+            appState.flags = {};
+            appState.instantFeedback = document.getElementById('instant-feedback-toggle').checked;
+
+            // Configure UI for Study
+            const badge = document.getElementById('mode-badge');
+            badge.textContent = 'CHẾ ĐỘ ÔN TẬP';
+            badge.className = 'px-2.5 py-0.5 text-xs font-bold rounded-md bg-blue-100 text-blue-800';
+            document.getElementById('workspace-title').textContent = title;
+            document.getElementById('study-tools').classList.remove('hidden');
+            document.getElementById('exam-timer-box').classList.add('hidden');
+            document.getElementById('exam-timer-box').classList.remove('flex');
+            document.getElementById('submit-exam-btn').classList.add('hidden');
+
+            switchView('workspace');
+            renderWorkspace();
+        }
+
+        function toggleInstantFeedback() {
+            appState.instantFeedback = document.getElementById('instant-feedback-toggle').checked;
+            renderCurrentQuestion();
+            renderPalette();
+        }
+
+        // ================= EXAM MODE =================
+        function openExamSetup() {
+            const modal = document.getElementById('modal-exam-setup');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function startSimulatedExam() {
+            const preset = document.querySelector('input[name="exam-preset"]:checked').value;
+            const shouldShuffle = document.getElementById('shuffle-questions').checked;
+            closeModal('modal-exam-setup');
+
+            let examQuestions = [];
+            let durationMinutes = 45;
+            let title = '';
+
+            if (preset === 'standard') {
+                const tf = shuffleArray(QUESTION_BANK.filter(q => q.type === 'tf')).slice(0, 10);
+                const mc = shuffleArray(QUESTION_BANK.filter(q => q.type === 'mc')).slice(0, 20);
+                const match = shuffleArray(QUESTION_BANK.filter(q => q.type === 'match')).slice(0, 6);
+                const fill = shuffleArray(QUESTION_BANK.filter(q => q.type === 'fill')).slice(0, 4);
+                examQuestions = [...tf, ...mc, ...match, ...fill];
+                durationMinutes = 45;
+                title = 'Đề thi Chuẩn Tổng Hợp (40 câu)';
+            } else if (preset === 'quick') {
+                examQuestions = shuffleArray(QUESTION_BANK).slice(0, 20);
+                durationMinutes = 15;
+                title = 'Kiểm tra nhanh 15 phút (20 câu)';
+            } else {
+                examQuestions = [...QUESTION_BANK];
+                durationMinutes = 90;
+                title = 'Thi thử Toàn bộ Đề cương (124 câu)';
+            }
+
+            if (shouldShuffle) {
+                examQuestions = shuffleArray(examQuestions);
+            }
+
+            appState.mode = 'exam';
+            appState.questions = examQuestions;
+            appState.currentIndex = 0;
+            appState.userAnswers = {};
+            appState.flags = {};
+            appState.totalSeconds = durationMinutes * 60;
+            appState.secondsRemaining = appState.totalSeconds;
+
+            // Configure UI for Exam
+            const badge = document.getElementById('mode-badge');
+            badge.textContent = 'PHÒNG THI MÔ PHỎNG';
+            badge.className = 'px-2.5 py-0.5 text-xs font-bold rounded-md bg-red-100 text-red-800';
+            document.getElementById('workspace-title').textContent = title;
+            document.getElementById('study-tools').classList.add('hidden');
+            document.getElementById('exam-timer-box').classList.remove('hidden');
+            document.getElementById('exam-timer-box').classList.add('flex');
+            document.getElementById('submit-exam-btn').classList.remove('hidden');
+
+            switchView('workspace');
+            startTimer();
+            renderWorkspace();
+        }
+
+        function startTimer() {
+            stopTimer();
+            updateTimerDisplay();
+            appState.timerInterval = setInterval(() => {
+                appState.secondsRemaining--;
+                updateTimerDisplay();
+                if (appState.secondsRemaining <= 0) {
+                    stopTimer();
+                    submitExam();
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (appState.timerInterval) {
+                clearInterval(appState.timerInterval);
+                appState.timerInterval = null;
+            }
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(appState.secondsRemaining / 60);
+            const secs = appState.secondsRemaining % 60;
+            document.getElementById('timer-display').textContent =
+                `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function openConfirmSubmitModal() {
+            const answered = countAnsweredQuestions();
+            const total = appState.questions.length;
+            const unanswered = total - answered;
+
+            document.getElementById('confirm-title').textContent = 'Nộp bài thi mô phỏng?';
+            document.getElementById('confirm-message').textContent = unanswered > 0
+                ? `Bạn mới hoàn thành ${answered}/${total} câu (còn ${unanswered} câu chưa làm). Bạn vẫn muốn nộp bài chứ?`
+                : `Bạn đã hoàn thành tất cả ${total}/${total} câu hỏi. Xác nhận nộp bài để chấm điểm?`;
+
+            const okBtn = document.getElementById('confirm-ok-btn');
+            okBtn.onclick = () => {
+                closeModal('modal-confirm');
+                submitExam();
+            };
+
+            const modal = document.getElementById('modal-confirm');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function confirmExitWorkspace() {
+            if (appState.mode === 'exam') {
+                document.getElementById('confirm-title').textContent = 'Thoát phòng thi?';
+                document.getElementById('confirm-message').textContent = 'Tiến trình bài thi hiện tại sẽ không được lưu. Bạn có chắc muốn thoát?';
+                const okBtn = document.getElementById('confirm-ok-btn');
+                okBtn.onclick = () => {
+                    closeModal('modal-confirm');
+                    switchView('home');
+                };
+                const modal = document.getElementById('modal-confirm');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                switchView('home');
+            }
+        }
+
+        function submitExam() {
+            stopTimer();
+            let correctCount = 0;
+            const total = appState.questions.length;
+
+            appState.questions.forEach(q => {
+                const isRight = evaluateQuestion(q);
+                if (isRight) {
+                    correctCount++;
+                } else {
+                    recordMistake(q.id, false);
+                }
+            });
+
+            const wrongCount = total - correctCount;
+            const score10 = ((correctCount / total) * 10).toFixed(2);
+            const elapsedSeconds = appState.totalSeconds - appState.secondsRemaining;
+            const mins = Math.floor(elapsedSeconds / 60);
+            const secs = elapsedSeconds % 60;
+
+            document.getElementById('res-score').textContent = score10;
+            document.getElementById('res-correct').textContent = `${correctCount}/${total}`;
+            document.getElementById('res-wrong').textContent = wrongCount;
+            document.getElementById('res-time').textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+            const badge = document.getElementById('result-icon-badge');
+            if (parseFloat(score10) >= 8.0) {
+                badge.className = 'w-20 h-20 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4';
+            } else if (parseFloat(score10) >= 5.0) {
+                badge.className = 'w-20 h-20 mx-auto rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mb-4';
+            } else {
+                badge.className = 'w-20 h-20 mx-auto rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mb-4';
+            }
+
+            switchView('result');
+        }
+
+        function reviewExamAnswers() {
+            appState.mode = 'review';
+            appState.currentIndex = 0;
+
+            const badge = document.getElementById('mode-badge');
+            badge.textContent = 'XEM LẠI BÀI THI';
+            badge.className = 'px-2.5 py-0.5 text-xs font-bold rounded-md bg-purple-100 text-purple-800';
+            document.getElementById('exam-timer-box').classList.add('hidden');
+            document.getElementById('exam-timer-box').classList.remove('flex');
+            document.getElementById('submit-exam-btn').classList.add('hidden');
+
+            switchView('workspace');
+            renderWorkspace();
+        }
+
+        // ================= EVALUATION LOGIC =================
+        function isQuestionAnswered(q) {
+            const ans = appState.userAnswers[q.id];
+            if (ans === undefined || ans === null) return false;
+            if (q.type === 'match') {
+                return Array.isArray(ans) && ans.some(v => v !== '');
+            }
+            if (q.type === 'fill') {
+                return typeof ans === 'string' && ans.trim().length > 0;
+            }
+            return true;
+        }
+
+        function countAnsweredQuestions() {
+            return appState.questions.filter(q => isQuestionAnswered(q)).length;
+        }
+
+        function normalizeChinese(str) {
+            if (!str) return '';
+            return str.trim()
+                .replace(/\s+/g, '')
+                .replace(/；/g, ';')
+                .replace(/，/g, ',')
+                .replace(/[“”"']/g, '');
+        }
+
+        function evaluateQuestion(q) {
+            const userAns = appState.userAnswers[q.id];
+            if (!isQuestionAnswered(q)) return false;
+
+            if (q.type === 'tf' || q.type === 'mc') {
+                return userAns === q.ans;
+            } else if (q.type === 'match') {
+                if (!Array.isArray(userAns) || userAns.length !== q.ans.length) return false;
+                return q.ans.every((expected, idx) => userAns[idx] === expected);
+            } else if (q.type === 'fill') {
+                const normUser = normalizeChinese(userAns);
+                const normExpected = normalizeChinese(q.ans);
+                if (normUser === normExpected) return true;
+                if (q.altAns && Array.isArray(q.altAns)) {
+                    return q.altAns.some(alt => normalizeChinese(alt) === normUser);
+                }
+                return false;
+            }
+            return false;
+        }
+
+        // ================= RENDERING WORKSPACE =================
+        function renderWorkspace() {
+            document.getElementById('total-count').textContent = appState.questions.length;
+            document.getElementById('answered-count').textContent = countAnsweredQuestions();
+            renderCurrentQuestion();
+            renderPalette();
+        }
+
+        function navigateQuestion(delta) {
+            const nextIdx = appState.currentIndex + delta;
+            if (nextIdx >= 0 && nextIdx < appState.questions.length) {
+                appState.currentIndex = nextIdx;
+                renderCurrentQuestion();
+                renderPalette();
+            }
+        }
+
+        function jumpToQuestion(index) {
+            appState.currentIndex = index;
+            renderCurrentQuestion();
+            renderPalette();
+        }
+
+        function toggleFlagCurrent() {
+            const q = appState.questions[appState.currentIndex];
+            appState.flags[q.id] = !appState.flags[q.id];
+            renderCurrentQuestion();
+            renderPalette();
+        }
+
+        function renderCurrentQuestion() {
+            const q = appState.questions[appState.currentIndex];
+            const container = document.getElementById('question-container');
+            const showFeedback = (appState.mode === 'review') || (appState.mode === 'study' && appState.instantFeedback && isQuestionAnswered(q));
+            const isCorrect = evaluateQuestion(q);
+
+            // Update navigation buttons
+            document.getElementById('prev-btn').disabled = appState.currentIndex === 0;
+            document.getElementById('next-btn').disabled = appState.currentIndex === appState.questions.length - 1;
+
+            const isFlagged = !!appState.flags[q.id];
+            const flagBtn = document.getElementById('flag-btn');
+            flagBtn.className = isFlagged
+                ? 'px-4 py-2.5 bg-amber-100 border border-amber-400 text-amber-900 font-semibold rounded-xl text-sm flex items-center gap-1.5 transition shadow-sm'
+                : 'px-4 py-2.5 bg-white border border-slate-300 hover:bg-amber-50 text-slate-700 font-medium rounded-xl text-sm flex items-center gap-1.5 transition shadow-sm';
+            document.getElementById('flag-btn-text').textContent = isFlagged ? 'Đã gắn cờ' : 'Đánh dấu xem lại';
+
+            // Type label
+            const typeLabels = {
+                'tf': 'Đúng / Sai (判断题)',
+                'mc': 'Trắc nghiệm 4 lựa chọn (选择题)',
+                'match': 'Nối cột tương ứng (连线题)',
+                'fill': 'Điền khuyết (填空题)'
+            };
+
+            let html = `
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+                        <div class="flex items-center gap-2">
+                            <span class="px-3 py-1 bg-slate-900 text-white text-xs font-bold rounded-lg">
+                                Câu ${appState.currentIndex + 1} / ${appState.questions.length}
+                            </span>
+                            <span class="px-2.5 py-1 bg-slate-100 text-slate-600 text-xs font-medium rounded-lg">
+                                Mã đề cương: #${q.id}
+                            </span>
+                        </div>
+                        <span class="text-xs font-semibold text-red-700 bg-red-50 px-3 py-1 rounded-full">
+                            ${typeLabels[q.type]}
+                        </span>
+                    </div>
+            `;
+
+            // Render body by question type
+            if (q.type === 'tf') {
+                html += renderTFBody(q, showFeedback);
+            } else if (q.type === 'mc') {
+                html += renderMCBody(q, showFeedback);
+            } else if (q.type === 'match') {
+                html += renderMatchBody(q, showFeedback);
+            } else if (q.type === 'fill') {
+                html += renderFillBody(q, showFeedback);
+            }
+
+            html += `</div>`;
+
+            // Feedback / Explanation Box
+            if (showFeedback) {
+                html += renderFeedbackBox(q, isCorrect);
+            }
+
+            container.innerHTML = html;
+            lucide.createIcons();
+        }
+
+        function renderTFBody(q, showFeedback) {
+            const userAns = appState.userAnswers[q.id];
+            const opts = [
+                { key: 'A', label: 'A. 对 (Đúng)' },
+                { key: 'B', label: 'B. 错 (Sai)' }
+            ];
+
+            let html = `<p class="zh-text text-lg sm:text-xl font-medium text-slate-900 leading-relaxed mb-6">${q.q}</p>`;
+            html += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">`;
+
+            opts.forEach(opt => {
+                let btnClass = 'border-slate-200 hover:border-red-400 hover:bg-slate-50 text-slate-800';
+                let iconHtml = '';
+
+                if (showFeedback) {
+                    if (opt.key === q.ans) {
+                        btnClass = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-bold ring-2 ring-emerald-500/20';
+                        iconHtml = `<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600"></i>`;
+                    } else if (userAns === opt.key && opt.key !== q.ans) {
+                        btnClass = 'border-rose-500 bg-rose-50 text-rose-900 font-bold';
+                        iconHtml = `<i data-lucide="x-circle" class="w-5 h-5 text-rose-600"></i>`;
+                    } else {
+                        btnClass = 'border-slate-200 opacity-60 text-slate-600';
+                    }
+                } else if (userAns === opt.key) {
+                    btnClass = 'border-red-600 bg-red-50/70 text-red-950 font-bold ring-2 ring-red-600/20';
+                }
+
+                const disabledAttr = (appState.mode === 'review') ? 'disabled' : '';
+                html += `
+                    <button ${disabledAttr} onclick="selectSingleOption(${q.id}, '${opt.key}')" class="p-4 rounded-xl border-2 text-left transition flex items-center justify-between ${btnClass}">
+                        <span class="zh-text text-base">${opt.label}</span>
+                        ${iconHtml}
+                    </button>
+                `;
+            });
+
+            html += `</div>`;
+            return html;
+        }
+
+        function renderMCBody(q, showFeedback) {
+            const userAns = appState.userAnswers[q.id];
+            let html = `<p class="zh-text text-lg sm:text-xl font-medium text-slate-900 leading-relaxed mb-6">${q.q}</p>`;
+            html += `<div class="space-y-3">`;
+
+            ['A', 'B', 'C', 'D'].forEach(key => {
+                let btnClass = 'border-slate-200 hover:border-red-400 hover:bg-slate-50 text-slate-800';
+                let badgeClass = 'bg-slate-100 text-slate-700';
+                let iconHtml = '';
+
+                if (showFeedback) {
+                    if (key === q.ans) {
+                        btnClass = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold ring-2 ring-emerald-500/20';
+                        badgeClass = 'bg-emerald-600 text-white';
+                        iconHtml = `<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0"></i>`;
+                    } else if (userAns === key && key !== q.ans) {
+                        btnClass = 'border-rose-500 bg-rose-50 text-rose-950 font-semibold';
+                        badgeClass = 'bg-rose-600 text-white';
+                        iconHtml = `<i data-lucide="x-circle" class="w-5 h-5 text-rose-600 shrink-0"></i>`;
+                    } else {
+                        btnClass = 'border-slate-200 opacity-65 text-slate-600';
+                    }
+                } else if (userAns === key) {
+                    btnClass = 'border-red-600 bg-red-50/70 text-red-950 font-semibold ring-2 ring-red-600/20';
+                    badgeClass = 'bg-red-700 text-white';
+                }
+
+                const disabledAttr = (appState.mode === 'review') ? 'disabled' : '';
+                html += `
+                    <button ${disabledAttr} onclick="selectSingleOption(${q.id}, '${key}')" class="w-full p-3.5 sm:p-4 rounded-xl border-2 text-left transition flex items-center justify-between gap-3 ${btnClass}">
+                        <div class="flex items-center gap-3">
+                            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${badgeClass}">${key}</span>
+                            <span class="zh-text text-base">${q.options[key]}</span>
+                        </div>
+                        ${iconHtml}
+                    </button>
+                `;
+            });
+
+            html += `</div>`;
+            return html;
+        }
+
+        function renderMatchBody(q, showFeedback) {
+            const currentAns = appState.userAnswers[q.id] || ['', '', '', '', ''];
+            const disabledAttr = (appState.mode === 'review') ? 'disabled' : '';
+
+            let html = `<p class="text-base sm:text-lg font-bold text-slate-900 mb-4">${q.title}</p>`;
+            html += `<div class="space-y-3">`;
+
+            q.left.forEach((leftItem, idx) => {
+                const selectedVal = currentAns[idx] || '';
+                const expectedVal = q.ans[idx];
+                let rowStyle = 'bg-slate-50 border-slate-200';
+
+                if (showFeedback) {
+                    if (selectedVal === expectedVal) {
+                        rowStyle = 'bg-emerald-50 border-emerald-400';
+                    } else {
+                        rowStyle = 'bg-rose-50 border-rose-400';
+                    }
+                }
+
+                html += `
+                    <div class="p-3 rounded-xl border ${rowStyle} flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div class="zh-text font-semibold text-slate-800 text-sm sm:text-base sm:w-2/5">${leftItem}</div>
+                        <div class="sm:w-3/5 flex items-center gap-2">
+                            <select ${disabledAttr} onchange="selectMatchOption(${q.id}, ${idx}, this.value)" class="zh-text w-full p-2.5 bg-white border border-slate-300 rounded-lg text-sm font-medium text-slate-800 focus:ring-2 focus:ring-red-500 focus:border-red-500">
+                                <option value="">-- Chọn đáp án nối --</option>
+                                ${['A', 'B', 'C', 'D', 'E'].map(letter => `
+                                    <option value="${letter}" ${selectedVal === letter ? 'selected' : ''}>
+                                        ${letter}. ${q.right[letter]}
+                                    </option>
+                                `).join('')}
+                            </select>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+
+            // In study mode with instant feedback, provide a check button once all 5 are selected or anytime
+            if (appState.mode === 'study' && appState.instantFeedback && !showFeedback) {
+                html += `
+                    <div class="mt-4 flex justify-end">
+                        <button onclick="forceCheckMatch(${q.id})" class="px-4 py-2 bg-red-700 hover:bg-red-800 text-white text-sm font-semibold rounded-xl transition">
+                            Kiểm tra đáp án nối cột
+                        </button>
+                    </div>
+                `;
+            }
+
+            return html;
+        }
+
+        function renderFillBody(q, showFeedback) {
+            const userVal = appState.userAnswers[q.id] || '';
+            const disabledAttr = (appState.mode === 'review') ? 'disabled' : '';
+
+            let html = `<p class="zh-text text-lg sm:text-xl font-medium text-slate-900 leading-relaxed mb-5">${q.q}</p>`;
+
+            // Input box
+            html += `
+                <div class="space-y-3">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">Nhập từ khóa tiếng Trung (hoặc chọn gợi ý bên dưới):</label>
+                    <div class="flex gap-2">
+                        <input id="fill-input-${q.id}" type="text" ${disabledAttr} value="${userVal.replace(/"/g, '&quot;')}"
+                            oninput="updateFillInput(${q.id}, this.value)"
+                            placeholder="Nhập đáp án..."
+                            class="zh-text flex-1 p-3.5 border-2 border-slate-300 rounded-xl text-base font-semibold text-slate-900 focus:border-red-600 focus:outline-none">
+                        ${appState.mode === 'study' && appState.instantFeedback ? `
+                            <button onclick="submitFillInStudy(${q.id})" class="px-5 py-3 bg-red-700 hover:bg-red-800 text-white font-bold rounded-xl text-sm transition shrink-0">
+                                Kiểm tra
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+
+            // Quick Hint Chips (very helpful on mobile/desktop without Chinese IME)
+            if (q.hints && appState.mode !== 'review') {
+                html += `
+                    <div class="mt-4">
+                        <span class="text-xs text-slate-500 font-medium block mb-2">Gợi ý chọn nhanh (hỗ trợ khi không có bộ gõ tiếng Trung):</span>
+                        <div class="flex flex-wrap gap-2">
+                            ${q.hints.map(hint => `
+                                <button type="button" onclick="pickFillHint(${q.id}, '${hint}')"
+                                    class="zh-text px-3 py-1.5 rounded-lg text-sm font-medium border transition ${userVal === hint ? 'bg-red-100 border-red-500 text-red-900 font-bold' : 'bg-slate-100 hover:bg-slate-200 border-slate-200 text-slate-700'}">
+                                    ${hint}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            return html;
+        }
+
+        function renderFeedbackBox(q, isCorrect) {
+            let correctAnswerText = '';
+            if (q.type === 'tf') {
+                correctAnswerText = q.ans === 'A' ? 'A. 对 (Đúng)' : 'B. 错 (Sai)';
+            } else if (q.type === 'mc') {
+                correctAnswerText = `${q.ans}. ${q.options[q.ans]}`;
+            } else if (q.type === 'match') {
+                correctAnswerText = q.ans.map((letter, idx) => `${idx + 1}-${letter} (${q.right[letter]})`).join(' | ');
+            } else if (q.type === 'fill') {
+                correctAnswerText = q.ans;
+            }
+
+            return `
+                <div class="mt-6 p-4 rounded-2xl border ${isCorrect ? 'bg-emerald-50/90 border-emerald-300 text-emerald-950' : 'bg-rose-50/90 border-rose-300 text-rose-950'}">
+                    <div class="flex items-center gap-2 font-bold text-sm mb-1.5">
+                        ${isCorrect
+                            ? `<i data-lucide="check-circle" class="w-5 h-5 text-emerald-600"></i> <span>Chính xác!</span>`
+                            : `<i data-lucide="x-circle" class="w-5 h-5 text-rose-600"></i> <span>Chưa chính xác!</span>`
+                        }
+                    </div>
+                    <div class="text-sm zh-text">
+                        <span class="font-semibold">Đáp án đúng:</span> <span class="font-bold underline">${correctAnswerText}</span>
+                    </div>
+                    ${q.note ? `<p class="text-xs mt-2 pt-2 border-t border-black/10 opacity-90">${q.note}</p>` : ''}
+                </div>
+            `;
+        }
+
+        // ================= USER INTERACTION HANDLERS =================
+        function selectSingleOption(qId, optionKey) {
+            if (appState.mode === 'review') return;
+            appState.userAnswers[qId] = optionKey;
+
+            const q = appState.questions.find(item => item.id === qId);
+            if (appState.mode === 'study') {
+                recordMistake(qId, evaluateQuestion(q));
+            }
+
+            document.getElementById('answered-count').textContent = countAnsweredQuestions();
+            renderCurrentQuestion();
+            renderPalette();
+        }
+
+        function selectMatchOption(qId, rowIdx, val) {
+            if (appState.mode === 'review') return;
+            if (!Array.isArray(appState.userAnswers[qId])) {
+                appState.userAnswers[qId] = ['', '', '', '', ''];
+            }
+            appState.userAnswers[qId][rowIdx] = val;
+
+            const q = appState.questions.find(item => item.id === qId);
+            const allFilled = appState.userAnswers[qId].every(v => v !== '');
+
+            if (appState.mode === 'study' && allFilled) {
+                recordMistake(qId, evaluateQuestion(q));
+                renderCurrentQuestion();
+            }
+
+            document.getElementById('answered-count').textContent = countAnsweredQuestions();
+            renderPalette();
+        }
+
+        function forceCheckMatch(qId) {
+            const q = appState.questions.find(item => item.id === qId);
+            if (!Array.isArray(appState.userAnswers[qId])) {
+                appState.userAnswers[qId] = ['-', '-', '-', '-', '-'];
+            }
+            recordMistake(qId, evaluateQuestion(q));
+            renderCurrentQuestion();
+            renderPalette();
+        }
+
+        function updateFillInput(qId, val) {
+            if (appState.mode === 'review') return;
+            appState.userAnswers[qId] = val;
+            document.getElementById('answered-count').textContent = countAnsweredQuestions();
+            renderPalette();
+        }
+
+        function pickFillHint(qId, hintVal) {
+            if (appState.mode === 'review') return;
+            appState.userAnswers[qId] = hintVal;
+            const q = appState.questions.find(item => item.id === qId);
+            if (appState.mode === 'study') {
+                recordMistake(qId, evaluateQuestion(q));
+            }
+            document.getElementById('answered-count').textContent = countAnsweredQuestions();
+            renderCurrentQuestion();
+            renderPalette();
+        }
+
+        function submitFillInStudy(qId) {
+            const q = appState.questions.find(item => item.id === qId);
+            if (!appState.userAnswers[qId]) {
+                appState.userAnswers[qId] = ' ';
+            }
+            recordMistake(qId, evaluateQuestion(q));
+            renderCurrentQuestion();
+            renderPalette();
+        }
+
+        function renderPalette() {
+            const palette = document.getElementById('question-palette');
+            palette.innerHTML = appState.questions.map((q, idx) => {
+                const isCurrent = idx === appState.currentIndex;
+                const answered = isQuestionAnswered(q);
+                const flagged = !!appState.flags[q.id];
+
+                let btnClass = 'bg-slate-100 text-slate-700 hover:bg-slate-200 border-transparent';
+
+                if (appState.mode === 'review' || (appState.mode === 'study' && appState.instantFeedback && answered)) {
+                    const correct = evaluateQuestion(q);
+                    btnClass = correct
+                        ? 'bg-emerald-500 text-white border-emerald-600'
+                        : 'bg-rose-500 text-white border-rose-600';
+                } else if (answered) {
+                    btnClass = 'bg-emerald-500 text-white border-emerald-600';
+                }
+
+                if (isCurrent) {
+                    btnClass += ' ring-2 ring-offset-1 ring-slate-900 font-extrabold';
+                }
+
+                return `
+                    <button onclick="jumpToQuestion(${idx})" class="relative h-9 rounded-lg border text-xs font-bold transition flex items-center justify-center ${btnClass}">
+                        ${idx + 1}
+                        ${flagged ? `<span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-amber-400 border border-white rounded-full"></span>` : ''}
+                    </button>
+                `;
+            }).join('');
+        }
+    </script>
+</body>
+</html>
